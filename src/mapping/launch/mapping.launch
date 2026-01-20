@@ -3,14 +3,14 @@
     <param name="num_worker_threads" value="16"/>
   </node>
 
-  <include file="$(find uav_simulator)/launch/uav_simulator.launch"/>
+  <!-- <include file="$(find uav_simulator)/launch/uav_simulator.launch"/> -->
 
   <node pkg="nodelet" type="nodelet" name="mapping" args="load mapping/Nodelet manager" output="screen">
     <!-- camera parameters -->
     <rosparam command="load" file="$(find mapping)/config/camera.yaml"/>
     <!-- remap topics -->
-    <remap from="~odom" to="odom"/>
-    <remap from="~depth" to="depth"/>
+    <remap from="~odom" to="/mavros/local_position/odom"/>
+    <remap from="~depth" to="/drone0/depthfree"/>
     <remap from="~gridmap" to="gridmap"/>
     <remap from="~gridmap_inflate" to="gridmap_inflate"/>
     <param name="down_sample_factor" value="2"/>

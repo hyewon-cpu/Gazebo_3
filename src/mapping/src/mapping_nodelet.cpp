@@ -78,6 +78,7 @@ class Nodelet : public nodelet::Nodelet {
 
   void depth_odom_callback(const sensor_msgs::ImageConstPtr& depth_msg,
                            const nav_msgs::OdometryConstPtr& odom_msg) {
+    std::cout << "depth odom callback in " << std::endl;
     if (callback_lock_.test_and_set()) {
       return;
     }
@@ -103,6 +104,8 @@ class Nodelet : public nodelet::Nodelet {
     int nc = depth_img.cols;
     std::vector<Eigen::Vector3d> obs_pts;
     // put the points of the depth into the list of obs_points
+
+    std::cout << "depth row " << nr << std::endl;
 
     // TODO depth filter
 
@@ -242,6 +245,7 @@ class Nodelet : public nodelet::Nodelet {
     Eigen::Vector3d map_size;
     // NOTE whether to use global map
     nh.getParam("use_global_map", use_global_map_);
+    
     if (use_global_map_) {
       double x, y, z, res;
       nh.getParam("x_length", x);
@@ -300,6 +304,7 @@ class Nodelet : public nodelet::Nodelet {
       odom_sub_.subscribe(nh, "odom", 50);
       depth_odom_sync_Ptr_ = std::make_shared<ImageOdomSynchronizer>(ImageOdomSyncPolicy(100), depth_sub_, odom_sub_);
       depth_odom_sync_Ptr_->registerCallback(boost::bind(&Nodelet::depth_odom_callback, this, _1, _2));
+      
     }
 
     if (use_mask_) {

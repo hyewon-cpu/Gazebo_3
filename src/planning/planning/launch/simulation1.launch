@@ -14,12 +14,29 @@
       <param name="pitch_thr" value="37"/>
       <remap from="~yolo" to="/target/odom"/>
       <remap from="~odom" to="odom"/>
-      <remap from="~target_odom" to="/target_ekf_odom"/>
+      <remap from="~target_odom" to="/target_ekf_odom"/>                                         
     </node>
+    <node pkg="personodom"
+      type="personodom_node.py"
+      name="personodom"
+      output="screen">
+      <param name="target_name" value="actor_walking"/>
+      <param name="frame_id" value="world"/>
+    </node>
+
+    <node pkg="depthfree" type="depthfree_node.py" name ="depthfree">
+      <remap from="~depthfree" to="depthfree"/>
+    </node>
+
+    <node pkg="droneodom" type="droneodom_node.py" name="droneodom">
+      <param name = "target_name" value="iris"/>
+      <param name = "frame_id" value = "world"/>
+    </node>
+
     <include file="$(find planning)/launch/planning.launch">
       <arg name="rhosVisibility_" value="10000.0"/>
       <arg name="rhoTracking_" value="1000.0"/>
-      <arg name="target_name_" value="/target_ekf_odom"/>
+      <arg name="target_name_" value="/person_odom"/>
     </include>
   </group>
 </launch>
